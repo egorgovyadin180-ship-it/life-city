@@ -16,7 +16,40 @@ const car=new THREE.Group();scene.add(car);const red=material(0x9c2730,.25,.7),g
 block(2.05,.48,4.35,red,0,.78,0,car);block(1.7,.7,1.9,glass,0,1.38,.05,car);block(1.58,.12,1.5,red,0,1.78,.05,car);block(1.8,.12,.15,black,0,.53,-2.16,car);block(2.1,.1,.3,black,0,1.48,1.82,car);
 const wheels=[];for(let x of [-1.03,1.03])for(let z of [-1.4,1.4]){let g=new THREE.Group();g.position.set(x,.47,z);car.add(g);let t=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.28,24),black);t.rotation.z=Math.PI/2;t.castShadow=true;g.add(t);let rim=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.3,16),material(0xb9c0c2,.25,.9));rim.rotation.z=Math.PI/2;g.add(rim);wheels.push({g,z})}
 const lamp=material(0xffdba0,.3,.1);for(let x of [-.68,.68]){block(.42,.13,.08,lamp,x,.84,-2.2,car);block(.4,.12,.08,material(0x811c26),x,.84,2.2,car)}
-car.position.set(0,0,22);let started=false,speed=0,steer=0;const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();if(e.key.toLowerCase()==='r'){car.position.set(0,0,22);car.rotation.y=0;speed=0}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+car.position.set(0,0,22);
+// Трафик на главных улицах
+const traffic=[];
+const trafficColors=[0x2878a8,0xd5d0c4,0x343b43,0x9b3b32,0xc4a45c];
+for(let i=0;i<10;i++){
+ const g=new THREE.Group(),paint=material(trafficColors[i%trafficColors.length],.3,.45);
+ block(1.8,.55,3.7,paint,0,.62,0,g);
+ block(1.45,.58,1.55,glass,0,1.12,-.05,g);
+ for(const x of [-.92,.92])for(const z of [-1.12,1.12]){
+  const wh=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.2,16),black);wh.rotation.z=Math.PI/2;wh.position.set(x,.34,z);g.add(wh);
+ }
+ const horizontal=i%2===0, lane=(i%4<2?1:-1)*3.2, track=(Math.floor(i/2)-2)*62;
+ g.position.set(horizontal?-260+((i*53)%520):track,0,horizontal?track: -260+((i*71)%520));
+ if(!horizontal)g.rotation.y=Math.PI/2;
+ scene.add(g);traffic.push({g,horizontal,dir:i%3===0?-1:1,track,lane});
+}
+let started=false,speed=0,steer=0;
+const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();if(e.key.toLowerCase()==='r'){car.position.set(0,0,22);car.rotation.y=0;speed=0}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 document.querySelector('#start').onclick=()=>{started=true;document.querySelector('main').style.display='none';document.querySelector('#hud').style.display='flex'};
-const clock=new THREE.Clock(),target=new THREE.Vector3(),look=new THREE.Vector3();function frame(){requestAnimationFrame(frame);let dt=Math.min(clock.getDelta(),.04);if(started){if(keys.w||keys.arrowup)speed+=25*dt;else if(keys.s||keys.arrowdown)speed-=34*dt;else speed*=Math.pow(.985,dt*60);speed=THREE.MathUtils.clamp(speed,-12,48);let steerTarget=(keys.a||keys.arrowleft?1:0)-(keys.d||keys.arrowright?1:0);steer=THREE.MathUtils.lerp(steer,steerTarget,dt*7);if(Math.abs(speed)>.4)car.rotation.y+=steer*dt*speed/12*(keys[' ']?1.7:1);car.position.x-=Math.sin(car.rotation.y)*speed*dt;car.position.z-=Math.cos(car.rotation.y)*speed*dt;wheels.forEach(w=>{w.g.rotation.x+=speed*dt/.42;if(Math.abs(w.z)>1)w.g.rotation.y=steer*.3});document.querySelector('#speed').textContent=String(Math.round(Math.abs(speed)*3.6)).padStart(3,'0')}
-target.set(0,5.1,10.5).applyAxisAngle(new THREE.Vector3(0,1,0),car.rotation.y).add(car.position);camera.position.lerp(target,1-Math.pow(.001,dt));look.set(0,1,-3).applyAxisAngle(new THREE.Vector3(0,1,0),car.rotation.y).add(car.position);camera.lookAt(look);renderer.render(scene,camera)}frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});document.querySelector('#loading').classList.add('hide');setTimeout(()=>document.querySelector('#loading').remove(),700);
+
+// Мини-карта и мобильное управление
+const map=document.createElement('canvas');map.id='minimap';map.width=180;map.height=180;document.body.appendChild(map);
+const mapctx=map.getContext('2d');
+function drawMap(){
+ mapctx.clearRect(0,0,180,180);mapctx.fillStyle='#18252b';mapctx.fillRect(0,0,180,180);
+ mapctx.strokeStyle='#65747a';mapctx.lineWidth=5;
+ for(let n=-2;n<=2;n++){const p=90+n*31;mapctx.beginPath();mapctx.moveTo(p,0);mapctx.lineTo(p,180);mapctx.stroke();mapctx.beginPath();mapctx.moveTo(0,p);mapctx.lineTo(180,p);mapctx.stroke();}
+ mapctx.fillStyle='#d5b078';traffic.forEach(t=>{const x=90+t.g.position.x/3.5,y=90+t.g.position.z/3.5;if(x>0&&x<180&&y>0&&y<180)mapctx.fillRect(x-2,y-2,4,4)});
+ mapctx.save();mapctx.translate(90+car.position.x/3.5,90+car.position.z/3.5);mapctx.rotate(-car.rotation.y);mapctx.fillStyle='#ffcf80';mapctx.beginPath();mapctx.moveTo(0,-7);mapctx.lineTo(5,6);mapctx.lineTo(-5,6);mapctx.closePath();mapctx.fill();mapctx.restore();
+}
+const touch=document.createElement('div');touch.id='touch-controls';touch.innerHTML='<button data-key="arrowleft">◀</button><button data-key="arrowup">▲</button><button data-key="arrowdown">▼</button><button data-key="arrowright">▶</button>';document.body.appendChild(touch);
+touch.querySelectorAll('button').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));});
+
+const clock=new THREE.Clock(),target=new THREE.Vector3(),look=new THREE.Vector3();function frame(){requestAnimationFrame(frame);let dt=Math.min(clock.getDelta(),.04);if(started){
+ traffic.forEach(t=>{if(t.horizontal){t.g.position.x+=t.dir*dt*9;if(t.g.position.x>275)t.g.position.x=-275;if(t.g.position.x< -275)t.g.position.x=275;}else{t.g.position.z+=t.dir*dt*9;if(t.g.position.z>275)t.g.position.z=-275;if(t.g.position.z< -275)t.g.position.z=275;}});
+ if(keys.w||keys.arrowup)speed+=25*dt;else if(keys.s||keys.arrowdown)speed-=34*dt;else speed*=Math.pow(.985,dt*60);speed=THREE.MathUtils.clamp(speed,-12,48);let steerTarget=(keys.a||keys.arrowleft?1:0)-(keys.d||keys.arrowright?1:0);steer=THREE.MathUtils.lerp(steer,steerTarget,dt*7);if(Math.abs(speed)>.4)car.rotation.y+=steer*dt*speed/12*(keys[' ']?1.7:1);car.position.x-=Math.sin(car.rotation.y)*speed*dt;car.position.z-=Math.cos(car.rotation.y)*speed*dt;wheels.forEach(w=>{w.g.rotation.x+=speed*dt/.42;if(Math.abs(w.z)>1)w.g.rotation.y=steer*.3});document.querySelector('#speed').textContent=String(Math.round(Math.abs(speed)*3.6)).padStart(3,'0')}
+target.set(0,5.1,10.5).applyAxisAngle(new THREE.Vector3(0,1,0),car.rotation.y).add(car.position);camera.position.lerp(target,1-Math.pow(.001,dt));look.set(0,1,-3).applyAxisAngle(new THREE.Vector3(0,1,0),car.rotation.y).add(car.position);camera.lookAt(look);drawMap();renderer.render(scene,camera)}frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});document.querySelector('#loading').classList.add('hide');setTimeout(()=>document.querySelector('#loading').remove(),700);
