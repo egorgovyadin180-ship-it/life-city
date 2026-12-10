@@ -62,3 +62,42 @@ button:active{transform:translateY(1px) scale(.98)}
 .garage-car{transition:border-color .2s,background .2s,transform .2s}
 .garage-car:hover{transform:translateY(-2px);border-color:#e6b97e}
 @media(max-width:700px){#hud{padding:11px 13px;border-radius:10px}#hud strong{font-size:44px}#minimap{border-radius:9px}}
+
+/* LANDSCAPE + SMALL SCREEN FIX: keep the start action visible and controls clear */
+@media (orientation:landscape) and (max-height:620px){
+  header{padding:9px 3vw;min-height:38px}
+  header b{font-size:17px}
+  header span{font-size:8px}
+  main{left:4vw;top:15%;width:min(43vw,440px);max-width:43vw;padding:12px 16px;border:1px solid #e6b97e77;border-radius:12px;background:linear-gradient(135deg,#101d27d9,#233641a8);backdrop-filter:blur(10px);box-shadow:0 12px 35px #07121b66}
+  h1{font-size:clamp(25px,4.4vw,46px);line-height:.94}
+  main p{font-size:10px;margin:9px 0 11px}
+  main button{padding:10px 15px;font-size:10px;letter-spacing:1px}
+  #garage-open{top:52px;left:14px;padding:8px 10px}
+  #minimap{width:88px;height:88px;top:52px;right:12px}
+  #hud{left:30%;right:30%;bottom:8px;padding:8px 10px;gap:7px;justify-content:center}
+  #hud strong{font-size:34px}
+  #vehicle-info{min-width:88px;margin-left:4px}
+  #vehicle-info b{font-size:10px}
+  #vehicle-info span{font-size:10px}
+  #boost-wrap{width:72px;margin-left:3px}
+  #hud #mission{font-size:8px;margin-top:2px;letter-spacing:1px}
+  #touch-controls{left:10px;bottom:8px;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,39px);gap:4px}
+  #touch-controls button{font-size:15px}
+  #touch-actions{right:10px;bottom:8px;gap:4px}
+  #touch-actions button{padding:8px 9px;font-size:8px}
+}
+@media (orientation:landscape) and (max-height:420px){
+  main{top:12%;padding:8px 12px}
+  h1{font-size:clamp(22px,3.6vw,34px)}
+  main p{margin:5px 0 7px;font-size:9px}
+  main button{padding:8px 12px}
+  #hud{left:29%;right:29%;bottom:5px}
+  #minimap{width:74px;height:74px;top:46px}
+  #touch-controls{grid-template-columns:repeat(3,39px);grid-template-rows:repeat(2,35px)}
+}
+@media (orientation:portrait) and (max-width:430px){
+  main{top:27%;left:6vw;right:6vw}
+  h1{font-size:clamp(40px,12vw,58px)}
+  main p{font-size:12px;margin:14px 0}
+  main button{padding:14px 18px}
+}
