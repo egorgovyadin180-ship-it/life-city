@@ -144,3 +144,18 @@ button:active{transform:translateY(1px) scale(.98)}
   #touch-controls{transform:scale(.88);transform-origin:bottom left}
   #touch-actions{transform:scale(.88);transform-origin:bottom right}
 }
+/* LANDSCAPE START PROMPT + RIGHT VIRTUAL JOYSTICK */
+#rotate-screen{display:none;position:fixed;inset:0;z-index:20;background:linear-gradient(145deg,#101d27,#263d49);color:#f5f4ef;align-items:center;justify-content:center;text-align:center;padding:28px}
+#rotate-screen .rotate-card{max-width:360px}
+#rotate-screen .rotate-icon{font-size:64px;display:block;margin-bottom:18px;animation:rotate-phone 1.8s ease-in-out infinite}
+#rotate-screen h2{font:600 30px Oswald;color:#e6b97e;margin:0 0 12px}
+#rotate-screen p{font-size:13px;line-height:1.6;color:#d4dcdf}
+@keyframes rotate-phone{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
+#joystick{position:fixed;z-index:6;right:22px;bottom:22px;width:148px;height:148px;border:2px solid #e6b97e99;border-radius:50%;background:radial-gradient(circle,#ffffff18,#101d2788);box-shadow:0 8px 28px #0008;touch-action:none;display:none;pointer-events:auto}
+#joystick::before{content:"";position:absolute;inset:15px;border:1px dashed #ffffff35;border-radius:50%}
+#joystick-knob{position:absolute;width:62px;height:62px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(145deg,#f0cc91,#bd8950);border:2px solid #fff4;box-shadow:0 5px 16px #0008;pointer-events:none}
+#joystick-label{position:absolute;left:0;right:0;bottom:-20px;text-align:center;font-size:8px;letter-spacing:2px;color:#e6b97e;text-shadow:0 2px 6px #000}
+@media (pointer:coarse) and (orientation:landscape){#joystick{display:block}#touch-controls{display:none!important}#touch-actions{left:12px;right:auto;bottom:14px;gap:5px;flex-direction:row;flex-wrap:wrap;max-width:42vw}#touch-actions button{padding:9px 10px;font-size:8px}}
+@media (pointer:coarse) and (orientation:portrait){#rotate-screen{display:flex}body:not(.playing) main{display:none}body:not(.playing) header{display:none}}
+@media (pointer:coarse) and (orientation:landscape){#rotate-screen{display:none}}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:430px){#joystick{width:120px;height:120px;right:14px;bottom:12px}#joystick-knob{width:52px;height:52px}}
