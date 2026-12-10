@@ -15,7 +15,7 @@ function street(x,z,w,d){block(w,.12,d,road,x,0,z);let horizontal=w>d;if(horizon
 street(0,0,600,14);street(0,0,14,600);for(let n=-4;n<=4;n++){if(n){street(n*62,0,9,600);street(0,n*62,600,9)}}
 const colors=[0x99978c,0x727e82,0xb1a28e,0x586970,0xaaa99e,0x7d8988];
 const buildingColliders=[];
-for(let x=-4;x<=4;x++)for(let z=-4;z<=4;z++){if(Math.abs(x)<1&&Math.abs(z)<1)continue;let px=x*62+(x%2?7:-7),pz=z*62+(z%2?-6:6),w=24+Math.abs(x*13+z*7)%13,d=23+Math.abs(z*11+x*5)%14,h=15+Math.abs(x*19+z*23)%5*5;buildingColliders.push({x:px,z:pz,hw:w/2+1.5,hd:d/2+1.5});block(w,h,d,material(colors[Math.abs(x*3+z*5)%6]),px,h/2,pz);block(w+1,.4,d+1,side,px,.2,pz);for(let f=1;f<h/4;f++)for(let s of [-1,1])block(w*.7,.85,.07,material(0x9db7c0,.3,.2),px,f*4,pz+s*(d/2+.05))}
+for(let x=-4;x<=4;x++)for(let z=-4;z<=4;z++){if(Math.abs(x)<1&&Math.abs(z)<1)continue;let px=x*62+(x%2?7:-7),pz=z*62+(z%2?-6:6),w=24+Math.abs(x*13+z*7)%13,d=23+Math.abs(z*11+x*5)%14,h=15+Math.abs(x*19+z*23)%5*5,ci=Math.abs(x*3+z*5)%6;buildingColliders.push({x:px,z:pz,hw:w/2+1.5,hd:d/2+1.5});const facade=material(0xffffff,.82,.08);facade.map=facadeTextures[ci];facade.color.set(0xffffff);block(w,h,d,facade,px,h/2,pz);block(w+1,.4,d+1,side,px,.2,pz);block(w+1.2,.35,d+1.2,material(colors[ci],.65,.12),px,h+.12,pz);for(let f=1;f<h/4;f++)for(let s of [-1,1])block(w*.82,.12,.16,curb,px,f*4,pz+s*(d/2+.07));for(let f=1;f<h/4;f+=2)for(let s of [-1,1])block(w*.72,.16,.75,material(0x7f898b,.65,.25),px,f*4-.6,pz+s*(d/2+.35));const ac=block(2.6,1.25,2,material(0x9ca5a6,.7,.25),px-w*.22,h+.85,pz-d*.18);block(2.72,.12,2.12,material(0x687579,.65,.3),ac.position.x,h+1.52,ac.position.z)}
 // Уличные фонари с настоящим ночным освещением
 const streetLights=[];
 for(let i=-4;i<=4;i+=2)for(const sideSign of [-1,1]){
@@ -28,7 +28,7 @@ const tree=material(0x385b43),wood=material(0x5b4836);for(let n=-26;n<=26;n+=7)i
 const car=new THREE.Group();scene.add(car);const red=material(0x9c2730,.25,.7),glass=material(0x172b36,.2,.4),black=material(0x111519,.5,.2);
 block(2.05,.48,4.35,red,0,.78,0,car);block(1.7,.7,1.9,glass,0,1.38,.05,car);block(1.58,.12,1.5,red,0,1.78,.05,car);block(1.8,.12,.15,black,0,.53,-2.16,car);block(2.1,.1,.3,black,0,1.48,1.82,car);
 const wheels=[];for(let x of [-1.03,1.03])for(let z of [-1.4,1.4]){let g=new THREE.Group();g.position.set(x,.47,z);car.add(g);let t=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.28,24),black);t.rotation.z=Math.PI/2;t.castShadow=true;g.add(t);let rim=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.3,16),material(0xb9c0c2,.25,.9));rim.rotation.z=Math.PI/2;g.add(rim);wheels.push({g,z})}
-const lamp=material(0xffdba0,.3,.1);for(let x of [-.68,.68]){block(.42,.13,.08,lamp,x,.84,-2.2,car);block(.4,.12,.08,material(0x811c26),x,.84,2.2,car)}
+const lamp=new THREE.MeshStandardMaterial({color:0xffe6b5,emissive:0xffb84f,emissiveIntensity:2,roughness:.22});for(let x of [-.68,.68]){block(.42,.13,.08,lamp,x,.84,-2.2,car);block(.4,.12,.08,material(0x811c26),x,.84,2.2,car);block(.12,.28,.16,black,x,.5,-2.12,car);block(.12,.28,.16,black,x,.5,2.12,car)}block(1.45,.16,.12,black,0,.53,-2.22,car);block(1.65,.12,.18,material(0x737d80,.35,.8),0,.74,-2.25,car);for(let x of [-1.12,1.12]){block(.18,.22,.42,black,x,1.2,-.55,car);block(.2,.08,.28,material(0x182b36,.18,.35),x,1.32,-.55,car)}block(1.75,.12,.22,red,0,1.82,.8,car);block(1.9,.12,.2,black,0,.57,1.95,car);
 car.position.set(0,0,22);
 // Заправка и парковка как ориентир в городе
 const station=new THREE.Group();scene.add(station);
@@ -112,6 +112,15 @@ actions.querySelector('[data-action="horn"]').onclick=()=>{if(started)horn()};
 actions.querySelector('[data-action="fuel"]').onclick=()=>{if(started)refuel()};
 const nitroButton=actions.querySelector('[data-action="boost"]');nitroButton.addEventListener('pointerdown',e=>{e.preventDefault();boost=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>nitroButton.addEventListener(ev,()=>boost=false));
 
+
+
+// Дополнительные детали окружения: солнечный диск, облака и многослойные кроны
+const skySun=new THREE.Mesh(new THREE.SphereGeometry(7,24,16),new THREE.MeshBasicMaterial({color:0xffe3b2}));
+skySun.position.set(-125,105,-180);scene.add(skySun);
+const cloudMat=new THREE.MeshStandardMaterial({color:0xf1f3f0,roughness:1,transparent:true,opacity:.88});
+const clouds=[];for(let i=0;i<13;i++){const cloud=new THREE.Group();for(let j=0;j<5;j++){const puff=new THREE.Mesh(new THREE.SphereGeometry(3.2+(j%3)*.8,12,9),cloudMat);puff.position.set((j-2)*3.2,(j%2)*1.1,Math.sin(j*1.7)*1.5);puff.scale.y=.48;cloud.add(puff)}cloud.position.set((i%5-2)*105,55+(i%3)*12,-150-Math.floor(i/5)*105);scene.add(cloud);clouds.push(cloud)}
+const foliageMat=[material(0x315c43,.95),material(0x416b4b,.95),material(0x52764b,.95)];
+for(let n=-26;n<=26;n+=7)if(Math.abs(n)>9)for(let [x,z]of [[n,12],[n,-12],[12,n],[-12,n]]){for(let k=0;k<3;k++){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.55+(k%2)*.25,1),foliageMat[Math.abs(n+k)%3]);crown.position.set(x+(k-1)*1.05,3.25+(k%2)*.7,z+(k%2?-.7:.7));crown.castShadow=true;scene.add(crown)}}
 
 const clock=new THREE.Clock(),target=new THREE.Vector3(),look=new THREE.Vector3();function frame(){requestAnimationFrame(frame);let dt=Math.min(clock.getDelta(),.04);if(started){
  traffic.forEach(t=>{if(t.horizontal){t.g.position.x+=t.dir*dt*9;if(t.g.position.x>275)t.g.position.x=-275;if(t.g.position.x< -275)t.g.position.x=275;}else{t.g.position.z+=t.dir*dt*9;if(t.g.position.z>275)t.g.position.z=-275;if(t.g.position.z< -275)t.g.position.z=275;}});
