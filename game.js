@@ -11,6 +11,14 @@ function street(x,z,w,d){block(w,.12,d,road,x,0,z);let horizontal=w>d;for(let p=
 street(0,0,600,14);street(0,0,14,600);for(let n=-4;n<=4;n++){if(n){street(n*62,0,9,600);street(0,n*62,600,9)}}
 const colors=[0x99978c,0x727e82,0xb1a28e,0x586970,0xaaa99e,0x7d8988];
 for(let x=-4;x<=4;x++)for(let z=-4;z<=4;z++){if(Math.abs(x)<1&&Math.abs(z)<1)continue;let px=x*62+(x%2?7:-7),pz=z*62+(z%2?-6:6),w=24+Math.abs(x*13+z*7)%13,d=23+Math.abs(z*11+x*5)%14,h=15+Math.abs(x*19+z*23)%5*5;block(w,h,d,material(colors[Math.abs(x*3+z*5)%6]),px,h/2,pz);block(w+1,.4,d+1,side,px,.2,pz);for(let f=1;f<h/4;f++)for(let s of [-1,1])block(w*.7,.85,.07,material(0x9db7c0,.3,.2),px,f*4,pz+s*(d/2+.05))}
+// Уличные фонари с настоящим ночным освещением
+const streetLights=[];
+for(let i=-4;i<=4;i+=2)for(const sideSign of [-1,1]){
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.13,.18,7,8),material(0x343b40,.55,.65));pole.position.set(i*52,3.5,sideSign*10);scene.add(pole);
+ const arm=block(1.7,.12,.12,material(0x343b40,.5,.65),i*52+(sideSign>0?.7:-.7),6.8,sideSign*10);
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.24,10,8),new THREE.MeshStandardMaterial({color:0xffe6b5,emissive:0xffc76a,emissiveIntensity:.7}));bulb.position.set(i*52+(sideSign>0?1.35:-1.35),6.65,sideSign*10);scene.add(bulb);
+ const light=new THREE.PointLight(0xffd99b,0,24,2);light.position.copy(bulb.position);light.position.y-=.2;scene.add(light);streetLights.push(light);
+}
 const tree=material(0x385b43),wood=material(0x5b4836);for(let n=-26;n<=26;n+=7)if(Math.abs(n)>9)for(let [x,z]of [[n,12],[n,-12],[12,n],[-12,n]]){block(.4,2,.4,wood,x,1,z);let crown=new THREE.Mesh(new THREE.SphereGeometry(2.1,9,7),tree);crown.position.set(x,3.3,z);crown.castShadow=true;scene.add(crown)}
 const car=new THREE.Group();scene.add(car);const red=material(0x9c2730,.25,.7),glass=material(0x172b36,.2,.4),black=material(0x111519,.5,.2);
 block(2.05,.48,4.35,red,0,.78,0,car);block(1.7,.7,1.9,glass,0,1.38,.05,car);block(1.58,.12,1.5,red,0,1.78,.05,car);block(1.8,.12,.15,black,0,.53,-2.16,car);block(2.1,.1,.3,black,0,1.48,1.82,car);
@@ -71,7 +79,7 @@ for(let i=0;i<8;i++){const coin=new THREE.Mesh(new THREE.TorusGeometry(.62,.16,8
 const headlights=[];for(const x of [-.68,.68]){const l=new THREE.PointLight(0xffe6bd,0,34,2);l.position.set(x,.95,-2.1);car.add(l);headlights.push(l)}
 function setMode(){driving=!driving;person.visible=!driving;car.visible=driving;if(!driving){person.position.copy(car.position);person.position.x+=2;person.rotation.y=car.rotation.y;speed=0}else{car.position.copy(person.position);car.rotation.y=person.rotation.y}}
 function horn(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.type='sawtooth';o.frequency.value=420;g.gain.value=.055;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.22);o.onended=()=>ctx.close()}catch(e){}}
-function setNight(){night=!night;scene.background.set(night?0x101b2c:0x9aadb5);scene.fog.color.set(night?0x101b2c:0x9aadb5);sun.intensity=night ? 0.35 : 3;scene.children.find(o=>o.isHemisphereLight).intensity=night ? 0.45 : 2;headlights.forEach(l=>l.intensity=night?22:0)}
+function setNight(){night=!night;scene.background.set(night?0x101b2c:0x9aadb5);scene.fog.color.set(night?0x101b2c:0x9aadb5);sun.intensity=night ? 0.35 : 3;scene.children.find(o=>o.isHemisphereLight).intensity=night ? 0.45 : 2;headlights.forEach(l=>l.intensity=night?22:0);streetLights.forEach(l=>l.intensity=night?3.5:0)}
 const keys={};addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();if(k==='r'){car.position.set(0,0,22);car.rotation.y=0;person.position.set(3,0,22);speed=0}if(k==='e'&&started)setMode();if(k==='n'&&started)setNight();if(k==='g'&&started)toggleGarage();if(k==='shift')boost=true;if(k==='h'&&started)horn()});addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.key==='Shift')boost=false});
 document.querySelector('#start').onclick=()=>{started=true;document.querySelector('main').style.display='none';document.querySelector('#hud').style.display='flex';applyCar()};
 
