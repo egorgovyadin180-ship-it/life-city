@@ -58,7 +58,7 @@ function drawMap(){
  mapctx.strokeStyle='#65747a';mapctx.lineWidth=5;
  for(let n=-2;n<=2;n++){const p=90+n*31;mapctx.beginPath();mapctx.moveTo(p,0);mapctx.lineTo(p,180);mapctx.stroke();mapctx.beginPath();mapctx.moveTo(0,p);mapctx.lineTo(180,p);mapctx.stroke();}
  mapctx.fillStyle='#d5b078';traffic.forEach(t=>{const x=90+t.g.position.x/3.5,y=90+t.g.position.z/3.5;if(x>0&&x<180&&y>0&&y<180)mapctx.fillRect(x-2,y-2,4,4)});
- mapctx.save();mapctx.translate(90+car.position.x/3.5,90+car.position.z/3.5);mapctx.rotate(-car.rotation.y);mapctx.fillStyle='#ffcf80';mapctx.beginPath();mapctx.moveTo(0,-7);mapctx.lineTo(5,6);mapctx.lineTo(-5,6);mapctx.closePath();mapctx.fill();mapctx.restore();
+ const player=driving?car:person;mapctx.save();mapctx.translate(90+player.position.x/3.5,90+player.position.z/3.5);mapctx.rotate(-player.rotation.y);mapctx.fillStyle=driving?'#ffcf80':'#9ee3b4';mapctx.beginPath();mapctx.moveTo(0,-7);mapctx.lineTo(5,6);mapctx.lineTo(-5,6);mapctx.closePath();mapctx.fill();mapctx.restore();
 }
 const touch=document.createElement('div');touch.id='touch-controls';touch.innerHTML='<button data-key="arrowleft">◀</button><button data-key="arrowup">▲</button><button data-key="arrowdown">▼</button><button data-key="arrowright">▶</button>';document.body.appendChild(touch);
 touch.querySelectorAll('button').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));});
