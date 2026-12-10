@@ -44,3 +44,21 @@
 /* Hide gameplay overlays until the player starts */
 #minimap,#garage-open,#touch-controls,#touch-actions{visibility:hidden;pointer-events:none}
 body.playing #minimap,body.playing #garage-open,body.playing #touch-controls,body.playing #touch-actions{visibility:visible;pointer-events:auto}
+
+
+/* LIFE CITY VISUAL UPGRADE */
+html,body{background:#849aa2}
+body.playing canvas{filter:saturate(1.08) contrast(1.025)}
+#hud{padding:15px 19px;background:linear-gradient(135deg,#101d27c9,#2336419c);border:1px solid #e6b97e66;border-radius:12px;backdrop-filter:blur(12px);box-shadow:0 12px 38px #07121b66}
+#hud strong{font-size:58px;line-height:1;text-shadow:0 4px 20px #0008}
+#hud #mission{font-weight:800;text-shadow:0 2px 12px #000}
+#minimap{border:2px solid #f0c98e;border-radius:12px;box-shadow:0 10px 34px #07121bcc,0 0 0 5px #17242c55}
+#garage-open{box-shadow:0 8px 24px #07121b77;backdrop-filter:blur(8px);transition:transform .18s,background .18s}
+#garage-open:hover{transform:translateY(-2px);background:#263b47}
+button{transition:filter .18s,transform .18s,box-shadow .18s}
+button:hover{filter:brightness(1.1);box-shadow:0 7px 22px #0004}
+button:active{transform:translateY(1px) scale(.98)}
+#garage-panel{backdrop-filter:blur(18px);background:linear-gradient(145deg,#101d27f5,#263d49f2);box-shadow:0 25px 100px #000c}
+.garage-car{transition:border-color .2s,background .2s,transform .2s}
+.garage-car:hover{transform:translateY(-2px);border-color:#e6b97e}
+@media(max-width:700px){#hud{padding:11px 13px;border-radius:10px}#hud strong{font-size:44px}#minimap{border-radius:9px}}
