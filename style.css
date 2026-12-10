@@ -101,3 +101,46 @@ button:active{transform:translateY(1px) scale(.98)}
   main p{font-size:12px;margin:14px 0}
   main button{padding:14px 18px}
 }
+
+
+/* MOBILE LANDSCAPE HUD: keep the driving view open */
+@media (orientation:landscape) and (max-height:700px) {
+  header{padding:5px 3vw;min-height:30px}
+  header b{font-size:15px}
+  header span{font-size:7px;letter-spacing:1px}
+  #hud{
+    left:auto;right:104px;bottom:9px;width:270px;max-width:calc(100vw - 210px);
+    padding:9px 11px;gap:6px;display:none;align-items:center;justify-content:flex-start;
+    flex-wrap:wrap;border-radius:10px
+  }
+  #hud strong{font-size:37px;line-height:.95}
+  #hud>small{font-size:10px}
+  #vehicle-info{min-width:76px;margin-left:2px;gap:2px}
+  #vehicle-info b{font-size:10px}
+  #vehicle-info span{font-size:10px}
+  #boost-wrap{width:68px;margin-left:2px;gap:3px}
+  #boost-wrap small{font-size:7px}
+  #boost-wrap div{height:5px}
+  #hud p{display:none}
+  #hud #mission{flex-basis:100%;margin:1px 0 0;font-size:8px;letter-spacing:.8px;white-space:nowrap}
+  #minimap{width:76px;height:76px;top:39px;right:12px}
+  #garage-open{top:39px;left:12px;padding:7px 9px;font-size:8px}
+  #touch-controls{left:10px;bottom:9px}
+  #touch-actions{right:10px;bottom:9px}
+}
+@media (orientation:landscape) and (max-height:700px) and (pointer:coarse) {
+  #touch-controls{display:grid!important;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,40px);gap:4px}
+  #touch-controls button{font-size:15px}
+  #touch-actions{display:flex!important;gap:4px}
+  #touch-actions button{padding:8px 9px;font-size:8px}
+}
+@media (orientation:landscape) and (max-height:430px) {
+  #hud{right:94px;bottom:5px;width:235px;padding:6px 8px}
+  #hud strong{font-size:30px}
+  #vehicle-info{min-width:66px}
+  #boost-wrap{width:58px}
+  #minimap{width:65px;height:65px;top:34px}
+  #garage-open{top:34px}
+  #touch-controls{transform:scale(.88);transform-origin:bottom left}
+  #touch-actions{transform:scale(.88);transform-origin:bottom right}
+}
