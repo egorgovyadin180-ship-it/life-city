@@ -12,3 +12,26 @@
 #hud #mission{flex-basis:100%;margin-top:5px;color:#f1c987;font-size:11px;letter-spacing:1.6px;text-shadow:0 2px 12px #111}
 #hud[data-mode="foot"] strong{font-size:38px;color:#b9d8c2}
 @media(max-width:700px){#hud{left:18px;bottom:158px}#hud #mission{font-size:9px;max-width:65vw}#hud strong{font-size:40px}}
+
+#vehicle-info{display:flex;flex-direction:column;gap:3px;margin-left:12px;min-width:120px}
+#vehicle-info b{font:600 13px Oswald;letter-spacing:1.5px;color:#f0c98e}
+#vehicle-info span{font-size:12px;font-weight:800}
+#boost-wrap{display:flex;flex-direction:column;gap:5px;width:110px;margin-left:8px}
+#boost-wrap small{font-size:9px;letter-spacing:2px;color:#a8e7f2}
+#boost-wrap div{height:7px;background:#17242caa;border-radius:8px;overflow:hidden}
+#boost-meter{display:block;width:100%;height:100%;background:linear-gradient(90deg,#4bd7ee,#e9d47a);transition:width .12s}
+#garage-panel{position:fixed;z-index:8;inset:8% 12%;display:none;padding:26px;background:linear-gradient(145deg,#17232df2,#263943f2);border:1px solid #d6ad75;border-radius:14px;box-shadow:0 20px 80px #000b;color:#f5f4ef;overflow:auto}
+#garage-panel.open{display:block}
+.garage-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.garage-top small{color:#d8b27b;letter-spacing:3px;font-size:9px}
+.garage-top h2{font:600 34px Oswald;margin:5px 0}
+#garage-close{padding:10px 14px;background:#394b54;color:white;border:1px solid #77858a}
+#garage-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.garage-car{padding:17px;border:1px solid #63727a;border-radius:9px;background:#ffffff0b;display:flex;flex-direction:column;gap:8px}
+.garage-car.active{border-color:#e6b97e;background:#e6b97e18}
+.garage-car b{font:600 20px Oswald;color:#e8c38f}
+.garage-car span{font-size:12px;color:#d0d9dc}
+.garage-car small{font-size:10px;letter-spacing:1px;color:#aebdc2}
+.garage-car button{margin-top:5px;padding:11px;background:#dcb47b;color:#17232b}
+#garage-message{margin:18px 0 0;color:#e8c38f;font-size:13px}
+@media(max-width:700px){#garage-panel{inset:4% 4%;padding:17px}#garage-list{grid-template-columns:1fr}.garage-top h2{font-size:27px}#vehicle-info{margin-left:0}#boost-wrap{width:85px}#hud{gap:7px}}
