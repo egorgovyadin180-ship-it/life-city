@@ -64,6 +64,45 @@ button:active{transform:translateY(1px) scale(.98)}
 .garage-car:hover{transform:translateY(-2px);border-color:#e6b97e}
 @media(max-width:700px){#hud{padding:11px 13px;border-radius:10px}#hud strong{font-size:44px}#minimap{border-radius:9px}}
 
+/* LANDSCAPE + SMALL SCREEN FIX: keep the start action visible and controls clear */
+@media (orientation:landscape) and (max-height:620px){
+  header{padding:9px 3vw;min-height:38px}
+  header b{font-size:17px}
+  header span{font-size:8px}
+  main{left:4vw;top:15%;width:min(43vw,440px);max-width:43vw;padding:12px 16px;border:1px solid #e6b97e77;border-radius:12px;background:linear-gradient(135deg,#101d27d9,#233641a8);backdrop-filter:blur(10px);box-shadow:0 12px 35px #07121b66}
+  h1{font-size:clamp(25px,4.4vw,46px);line-height:.94}
+  main p{font-size:10px;margin:9px 0 11px}
+  main button{padding:10px 15px;font-size:10px;letter-spacing:1px}
+  #garage-open{top:52px;left:14px;padding:8px 10px}
+  #minimap{width:88px;height:88px;top:52px;right:12px}
+  #hud{left:30%;right:30%;bottom:8px;padding:8px 10px;gap:7px;justify-content:center}
+  #hud strong{font-size:34px}
+  #vehicle-info{min-width:88px;margin-left:4px}
+  #vehicle-info b{font-size:10px}
+  #vehicle-info span{font-size:10px}
+  #boost-wrap{width:72px;margin-left:3px}
+  #hud #mission{font-size:8px;margin-top:2px;letter-spacing:1px}
+  #touch-controls{left:10px;bottom:8px;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,39px);gap:4px}
+  #touch-controls button{font-size:15px}
+  #touch-actions{right:10px;bottom:8px;gap:4px}
+  #touch-actions button{padding:8px 9px;font-size:8px}
+}
+@media (orientation:landscape) and (max-height:420px){
+  main{top:12%;padding:8px 12px}
+  h1{font-size:clamp(22px,3.6vw,34px)}
+  main p{margin:5px 0 7px;font-size:9px}
+  main button{padding:8px 12px}
+  #hud{left:29%;right:29%;bottom:5px}
+  #minimap{width:74px;height:74px;top:46px}
+  #touch-controls{grid-template-columns:repeat(3,39px);grid-template-rows:repeat(2,35px)}
+}
+@media (orientation:portrait) and (max-width:430px){
+  main{top:27%;left:6vw;right:6vw}
+  h1{font-size:clamp(40px,12vw,58px)}
+  main p{font-size:12px;margin:14px 0}
+  main button{padding:14px 18px}
+}
+
 </style><script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9aadb5);scene.fog=new THREE.Fog(0x9aadb5,90,320);
@@ -88,7 +127,7 @@ for(const [x,z,sx,sz] of [[-25,8,7,2.4],[36,-14,5,2],[8,43,6,2.2],[-42,-28,8,2.6
 
 const colors=[0x99978c,0x727e82,0xb1a28e,0x586970,0xaaa99e,0x7d8988];
 const buildingColliders=[];
-for(let x=-4;x<=4;x++)for(let z=-4;z<=4;z++){if(Math.abs(x)<1&&Math.abs(z)<1)continue;let px=x*62+(x%2?7:-7),pz=z*62+(z%2?-6:6),w=24+Math.abs(x*13+z*7)%13,d=23+Math.abs(z*11+x*5)%14,h=15+Math.abs(x*19+z*23)%5*5,ci=Math.abs(x*3+z*5)%6;buildingColliders.push({x:px,z:pz,hw:w/2+1.5,hd:d/2+1.5});const facade=material(0xffffff,.82,.08);facade.map=facadeTextures[ci];facade.color.set(0xffffff);block(w,h,d,facade,px,h/2,pz);block(w+1,.4,d+1,side,px,.2,pz);block(w+1.2,.35,d+1.2,material(colors[ci],.65,.12),px,h+.12,pz);for(let f=1;f<h/4;f+=2)block(w*.82,.12,.16,curb,px,f*4,pz+d/2+.07);block(w*.48,.16,.72,material(0x7f898b,.65,.25),px,h*.42,pz+d/2+.35);const ac=block(2.6,1.25,2,material(0x9ca5a6,.7,.25),px-w*.22,h+.85,pz-d*.18);block(2.72,.12,2.12,material(0x687579,.65,.3),ac.position.x,h+1.52,ac.position.z)}
+for(let x=-4;x<=4;x++)for(let z=-4;z<=4;z++){if(Math.abs(x)<1&&Math.abs(z)<1)continue;let px=x*62+(x%2?7:-7),pz=z*62+(z%2?-6:6),w=24+Math.abs(x*13+z*7)%13,d=23+Math.abs(z*11+x*5)%14,h=15+Math.abs(x*19+z*23)%5*5,ci=Math.abs(x*3+z*5)%6;buildingColliders.push({x:px,z:pz,hw:w/2+1.5,hd:d/2+1.5,w,d,h,ci});const facade=material(0xffffff,.82,.08);facade.map=facadeTextures[ci];facade.color.set(0xffffff);block(w,h,d,facade,px,h/2,pz);block(w+1,.4,d+1,side,px,.2,pz);block(w+1.2,.35,d+1.2,material(colors[ci],.65,.12),px,h+.12,pz);for(let f=1;f<h/4;f+=2)block(w*.82,.12,.16,curb,px,f*4,pz+d/2+.07);block(w*.48,.16,.72,material(0x7f898b,.65,.25),px,h*.42,pz+d/2+.35);const ac=block(2.6,1.25,2,material(0x9ca5a6,.7,.25),px-w*.22,h+.85,pz-d*.18);block(2.72,.12,2.12,material(0x687579,.65,.3),ac.position.x,h+1.52,ac.position.z)}
 // Уличные фонари с настоящим ночным освещением
 const streetLights=[];
 for(let i=-4;i<=4;i+=2)for(const sideSign of [-1,1]){
@@ -200,11 +239,57 @@ const foliageMat=[material(0x315c43,.95),material(0x416b4b,.95),material(0x52764
 for(let n=-26;n<=26;n+=7)if(Math.abs(n)>9)for(let [x,z]of [[n,12],[n,-12],[12,n],[-12,n]]){for(let k=0;k<3;k++){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.55+(k%2)*.25,1),foliageMat[Math.abs(n+k)%3]);crown.position.set(x+(k-1)*1.05,3.25+(k%2)*.7,z+(k%2?-.7:.7));crown.castShadow=true;scene.add(crown)}}
 
 
+
+// CITY DETAIL PASS: rooftop equipment, entrances, signs and street furniture
+const roofMat=material(0x566168,.72,.28),roofDark=material(0x303a40,.8,.18),doorGlass=material(0x263e49,.22,.35);
+buildingColliders.forEach((b,i)=>{
+  // Rooftop ventilation units and parapet accents
+  block(2.1,1.05,1.7,roofMat,b.x-b.w*.22,b.h+.62,b.z-b.d*.18);
+  block(1.25,.72,1.15,roofDark,b.x+b.w*.2,b.h+.45,b.z+b.d*.2);
+  block(b.w*.82,.18,.22,roofDark,b.x,b.h+.25,b.z-b.d*.5);
+  // A ground-floor entrance and a compact illuminated shop sign
+  const frontZ=b.z+(b.z>0?-1:1)*(b.d/2+.11);
+  block(1.15,2.15,.16,doorGlass,b.x,1.18,frontZ);
+  block(3.9,.22,.9,material([0x9b3540,0x315e70,0xb18a52,0x536d58][i%4],.48,.18),b.x,2.65,frontZ+(b.z>0?-.32:.32));
+  block(2.7,.58,.14,material([0xd7b477,0x8db2bd,0xe0d9c7,0xb4c69d][i%4],.5,.12),b.x,3.35,frontZ+(b.z>0?-.15:.15));
+});
+// Benches, planters and waste bins along the pedestrian edges
+const benchWood=material(0x806044,.82),benchMetal=material(0x39464b,.58,.55),planterMat=material(0x777e78,.9);
+for(const [x,z,rot] of [[-30,10,0],[30,-10,Math.PI],[10,30,Math.PI/2],[-10,-30,-Math.PI/2],[92,10,0],[-92,-10,Math.PI],[10,92,Math.PI/2],[-10,-92,-Math.PI/2]]){
+ const group=new THREE.Group();
+ block(2.4,.16,.62,benchWood,0,.62,0,group);
+ block(2.4,.72,.14,benchWood,0,1.02,.25,group);
+ for(const px of [-.9,.9])block(.13,.62,.14,benchMetal,px,.32,0,group);
+ group.position.set(x,0,z);group.rotation.y=rot;scene.add(group);
+ const bin=block(.55,.85,.55,material(0x40545b,.65,.25),x+3,.43,z);
+ block(.62,.1,.62,benchMetal,x+3,.9,z);
+ const planter=block(1.55,.5,1.55,planterMat,x-3,.25,z);
+ for(let j=0;j<3;j++){const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(.55,1),foliageMat[j]);shrub.position.set(x-3+(j-1)*.42,.85,z);shrub.castShadow=true;scene.add(shrub)}
+}
+// A few recognizable bus shelters give the streets a human scale
+for(const [x,z,rot] of [[-42,10,0],[42,-10,Math.PI],[10,-104,Math.PI/2],[-10,104,-Math.PI/2]]){
+ const shelter=new THREE.Group();
+ block(5,.16,2.1,roofDark,0,2.55,0,shelter);
+ for(const px of [-2.35,2.35])for(const pz of [-.85,.85])block(.12,2.5,.12,benchMetal,px,1.25,pz,shelter);
+ block(4.65,1.55,.08,material(0x86b6c4,.2,.12),0,1.35,-.84,shelter);
+ block(4.65,.12,.08,benchWood,0,.55,.72,shelter);
+ block(1.05,1.15,.12,material(0xe0b978,.45,.12),-1.55,3.15,-.88,shelter);
+ shelter.position.set(x,0,z);shelter.rotation.y=rot;scene.add(shelter);
+}
+// Decorative road arrows and additional lane markings
+const roadMark=material(0xe9e5d7,.72);
+for(let n=-3;n<=3;n++)if(n!==0){
+ for(const s of [-1,1]){
+  const arrow=block(.16,.028,2.5,roadMark,n*62+s*2.7,.085,18,scene);
+  arrow.rotation.y=0;
+ }
+}
+
 const clock=new THREE.Clock(),target=new THREE.Vector3(),look=new THREE.Vector3();function frame(){requestAnimationFrame(frame);let dt=Math.min(clock.getDelta(),.04);clouds.forEach((cloud,i)=>{cloud.position.x+=dt*(i%2?.32:-.24);if(cloud.position.x>290)cloud.position.x=-290;if(cloud.position.x< -290)cloud.position.x=290});if(started){
  traffic.forEach(t=>{if(t.horizontal){t.g.position.x+=t.dir*dt*9;if(t.g.position.x>275)t.g.position.x=-275;if(t.g.position.x< -275)t.g.position.x=275;}else{t.g.position.z+=t.dir*dt*9;if(t.g.position.z>275)t.g.position.z=-275;if(t.g.position.z< -275)t.g.position.z=275;}});
  pedestrians.forEach(p=>{p.userData.phase+=dt*.9;const a=p.userData.phase;p.position.x+=(p.userData.axis?Math.cos(a):Math.sin(a))*.65*dt;p.position.z+=(p.userData.axis?Math.sin(a):Math.cos(a))*.65*dt;p.rotation.y=Math.atan2(Math.cos(a),Math.sin(a));});
  pickups.forEach((coin,i)=>{if(!coin.visible)return;coin.rotation.y+=dt*1.8;coin.position.y=1.15+Math.sin(performance.now()*.002+i)*.16;const actor=driving?car:person;if(actor.position.distanceTo(coin.position)<2.4){coin.visible=false;collected++;collectedIds.add(i);money+=250;saveProgress();document.querySelector('#money').textContent=money.toLocaleString('ru-RU')+' ₽';document.querySelector('#mission').textContent='СОБРАНО: '+collected+'/8 · +250 ₽';if(collected===8)document.querySelector('#mission').textContent='ГОРОД ИССЛЕДОВАН! 8/8';}});
  if(driving){const spec=catalog[selected],boosting=boost&&nitro>0&&(keys.w||keys.arrowup),topSpeed=spec.max+(boosting?22:0);if(boosting)nitro=Math.max(0,nitro-32*dt);else nitro=Math.min(100,nitro+11*dt);if(keys.w||keys.arrowup)speed+=spec.accel*(boosting?1.65:1)*dt;else if(keys.s||keys.arrowdown)speed-=34*dt;else speed*=Math.pow(.985,dt*60);speed=THREE.MathUtils.clamp(speed,-12,topSpeed);let steerTarget=(keys.a||keys.arrowleft?1:0)-(keys.d||keys.arrowright?1:0);steer=THREE.MathUtils.lerp(steer,steerTarget,dt*7);if(Math.abs(speed)>.4)car.rotation.y+=steer*dt*speed/12*(keys[' ']?1.7:1)*spec.handling;const oldX=car.position.x,oldZ=car.position.z;const nextX=oldX-Math.sin(car.rotation.y)*speed*dt,nextZ=oldZ-Math.cos(car.rotation.y)*speed*dt;const blocked=buildingColliders.some(b=>nextX>b.x-b.hw-1.1&&nextX<b.x+b.hw+1.1&&nextZ>b.z-b.hd-1.1&&nextZ<b.z+b.hd+1.1);if(!blocked&&Math.abs(nextX)<292&&Math.abs(nextZ)<292){car.position.x=nextX;car.position.z=nextZ}else{speed=0}wheels.forEach(w=>{w.g.rotation.x+=speed*dt/.42;if(Math.abs(w.z)>1)w.g.rotation.y=steer*.3});document.querySelector('#speed').textContent=String(Math.round(Math.abs(speed)*3.6)).padStart(3,'0');document.querySelector('#boost-meter').style.width=nitro+'%'}else{const forward=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),turn=(keys.a||keys.arrowleft?1:0)-(keys.d||keys.arrowright?1:0);person.rotation.y+=turn*dt*2.5;const pace=forward*dt*5;person.position.x-=Math.sin(person.rotation.y)*pace;person.position.z-=Math.cos(person.rotation.y)*pace;legs.forEach((l,i)=>l.rotation.x=Math.sin(performance.now()*.012+i*Math.PI)*Math.abs(forward)*.55);document.querySelector('#speed').textContent='WALK';}
  document.querySelector('#hud').dataset.mode=driving?'car':'foot';document.querySelector('#mission').textContent=collected>=8?'ГОРОД ИССЛЕДОВАН! 8/8':(driving?'СОБРАНО: '+collected+'/8 · E — ВЫЙТИ':'ПЕШКОМ · E — СЕСТЬ В МАШИНУ');
-const focus=driving?car:person;target.set(0,driving?5.1:3.2,driving?10.5:7).applyAxisAngle(new THREE.Vector3(0,1,0),focus.rotation.y).add(focus.position);camera.position.lerp(target,1-Math.pow(.001,dt));look.set(0,driving?1:1.2,-3).applyAxisAngle(new THREE.Vector3(0,1,0),focus.rotation.y).add(focus.position);camera.lookAt(look);drawMap();renderer.render(scene,camera)}}frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.25:1.65))});document.querySelector('#loading').classList.add('hide');setTimeout(()=>document.querySelector('#loading').remove(),700);
+const focus=driving?car:person;target.set(0,driving?4.5:3.0,driving?8.3:6.2).applyAxisAngle(new THREE.Vector3(0,1,0),focus.rotation.y).add(focus.position);camera.position.lerp(target,1-Math.pow(.001,dt));look.set(0,driving?1.15:1.2,-2.5).applyAxisAngle(new THREE.Vector3(0,1,0),focus.rotation.y).add(focus.position);camera.lookAt(look);drawMap();renderer.render(scene,camera)}}frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.25:1.65))});document.querySelector('#loading').classList.add('hide');setTimeout(()=>document.querySelector('#loading').remove(),700);
 </script></head><body><header><b>LIFE CITY</b><span>НЕЗАВИСИМОСТЬ · OPEN WORLD</span></header><main><h1>ТВОЙ ГОРОД.<br><i>ТВОИ ПРАВИЛА.</i></h1><p>Свободный заезд по улицам Независимости</p><button id="start">НАЧАТЬ ИГРУ ↗</button></main><section id="hud"><strong id="speed">000</strong><small>КМ/Ч</small><div id="vehicle-info"><b id="car-name">CITY SPORT</b><span id="money">0 ₽</span></div><div id="boost-wrap"><small>NITRO</small><div><i id="boost-meter"></i></div></div><p>WASD — ЕХАТЬ · E — ВЫЙТИ · G — ГАРАЖ · SHIFT — НИТРО · H — СИГНАЛ · F — ЗАПРАВКА · N — ДЕНЬ/НОЧЬ · R — СБРОС</p><small id="mission">СОБЕРИ 8 ЗОЛОТЫХ МАРКЕРОВ</small></section><div id="loading">ЗАГРУЗКА ГОРОДА…</div></body></html>
