@@ -87,6 +87,11 @@ function drawMap(){
 }
 const touch=document.createElement('div');touch.id='touch-controls';touch.innerHTML='<button data-key="arrowleft">◀</button><button data-key="arrowup">▲</button><button data-key="arrowdown">▼</button><button data-key="arrowright">▶</button>';document.body.appendChild(touch);
 touch.querySelectorAll('button').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));});
+const actions=document.createElement('div');actions.id='touch-actions';actions.innerHTML='<button data-action="exit">E · ВЫЙТИ</button><button data-action="boost">NITRO</button><button data-action="horn">СИГНАЛ</button>';document.body.appendChild(actions);
+actions.querySelector('[data-action="exit"]').onclick=()=>{if(started)setMode()};
+actions.querySelector('[data-action="horn"]').onclick=()=>{if(started)horn()};
+const nitroButton=actions.querySelector('[data-action="boost"]');nitroButton.addEventListener('pointerdown',e=>{e.preventDefault();boost=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>nitroButton.addEventListener(ev,()=>boost=false));
+
 
 const clock=new THREE.Clock(),target=new THREE.Vector3(),look=new THREE.Vector3();function frame(){requestAnimationFrame(frame);let dt=Math.min(clock.getDelta(),.04);if(started){
  traffic.forEach(t=>{if(t.horizontal){t.g.position.x+=t.dir*dt*9;if(t.g.position.x>275)t.g.position.x=-275;if(t.g.position.x< -275)t.g.position.x=275;}else{t.g.position.z+=t.dir*dt*9;if(t.g.position.z>275)t.g.position.z=-275;if(t.g.position.z< -275)t.g.position.z=275;}});
