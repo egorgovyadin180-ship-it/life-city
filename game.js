@@ -53,7 +53,11 @@ for(let i=0;i<10;i++){
  block(1.45,.58,1.55,glass,0,1.12,-.05,g);
  for(const x of [-.92,.92])for(const z of [-1.12,1.12]){
   const wh=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.2,16),black);wh.rotation.z=Math.PI/2;wh.position.set(x,.34,z);g.add(wh);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.215,12),material(0xaeb8bb,.28,.85));hub.rotation.z=Math.PI/2;hub.position.set(x*1.005,.34,z);g.add(hub);
  }
+ const trafficLamp=new THREE.MeshStandardMaterial({color:0xffe6bf,emissive:0xffc36b,emissiveIntensity:1.2});
+ for(const x of [-.58,.58]){block(.28,.13,.06,trafficLamp,x,.78,-1.88,g);block(.25,.12,.06,material(0x9b2b30),x,.78,1.88,g)}
+ block(1.7,.14,.16,black,0,.42,-1.9,g);block(1.7,.12,.16,black,0,.42,1.9,g);
  const horizontal=i%2===0, lane=(i%4<2?1:-1)*3.2, track=(Math.floor(i/2)-2)*62, dir=i%3===0?-1:1;
  g.position.set(horizontal?-260+((i*53)%520):track+lane,0,horizontal?track+lane:-260+((i*71)%520));
  g.rotation.y=horizontal?(dir>0?-Math.PI/2:Math.PI/2):(dir>0?Math.PI:0);
@@ -128,6 +132,7 @@ const clouds=[];for(let i=0;i<13;i++){const cloud=new THREE.Group();for(let j=0;
 const foliageMat=[material(0x315c43,.95),material(0x416b4b,.95),material(0x52764b,.95)];
 for(let n=-26;n<=26;n+=7)if(Math.abs(n)>9)for(let [x,z]of [[n,12],[n,-12],[12,n],[-12,n]]){for(let k=0;k<3;k++){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.55+(k%2)*.25,1),foliageMat[Math.abs(n+k)%3]);crown.position.set(x+(k-1)*1.05,3.25+(k%2)*.7,z+(k%2?-.7:.7));crown.castShadow=true;scene.add(crown)}}
 
+clouds.forEach((cloud,i)=>{cloud.position.x+=dt*(i%2?.32:-.24);if(cloud.position.x>290)cloud.position.x=-290;if(cloud.position.x< -290)cloud.position.x=290});
 const clock=new THREE.Clock(),target=new THREE.Vector3(),look=new THREE.Vector3();function frame(){requestAnimationFrame(frame);let dt=Math.min(clock.getDelta(),.04);if(started){
  traffic.forEach(t=>{if(t.horizontal){t.g.position.x+=t.dir*dt*9;if(t.g.position.x>275)t.g.position.x=-275;if(t.g.position.x< -275)t.g.position.x=275;}else{t.g.position.z+=t.dir*dt*9;if(t.g.position.z>275)t.g.position.z=-275;if(t.g.position.z< -275)t.g.position.z=275;}});
  pedestrians.forEach(p=>{p.userData.phase+=dt*.9;const a=p.userData.phase;p.position.x+=(p.userData.axis?Math.cos(a):Math.sin(a))*.65*dt;p.position.z+=(p.userData.axis?Math.sin(a):Math.cos(a))*.65*dt;p.rotation.y=Math.atan2(Math.cos(a),Math.sin(a));});
