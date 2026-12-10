@@ -40,3 +40,7 @@
 #touch-actions{display:none;position:fixed;z-index:4;right:16px;bottom:22px;gap:7px;flex-direction:column}
 #touch-actions button{padding:12px 10px;background:#17242ccc;color:#f5f4ef;border:1px solid #e6b97e;border-radius:8px;font-size:10px;touch-action:none}
 @media(max-width:700px){#garage-open{top:72px;left:14px;padding:9px 11px;font-size:9px}#touch-actions{display:flex;bottom:22px;right:14px}#hud{bottom:158px}}
+
+/* Hide gameplay overlays until the player starts */
+#minimap,#garage-open,#touch-controls,#touch-actions{visibility:hidden;pointer-events:none}
+body.playing #minimap,body.playing #garage-open,body.playing #touch-controls,body.playing #touch-actions{visibility:visible;pointer-events:auto}
