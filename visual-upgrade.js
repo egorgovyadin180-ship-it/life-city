@@ -87,8 +87,10 @@ loader.load(ASSETS.building, gltf => {
     }
     const model = template.clone(true);
     normalizeModel(model, b.w*.92, b.h*.98, b.d*.92, false);
-    model.position.set(b.x, 0, b.z);
-    api.scene.add(model);
+    const placement = new THREE.Group();
+    placement.position.set(b.x, 0, b.z);
+    placement.add(model);
+    api.scene.add(placement);
   }
   console.info('LIFE CITY: realistic CC0 building models loaded');
 }, undefined, error => console.warn('Building GLB could not be loaded; keeping procedural buildings.', error));
