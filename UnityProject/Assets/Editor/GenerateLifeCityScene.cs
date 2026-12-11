@@ -12,6 +12,7 @@ public static class GenerateLifeCityScene
         var scene=EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects,NewSceneMode.Single);
         var root=new GameObject("LIFE CITY Bootstrap");
         root.AddComponent<LifeCityBootstrap>();
+        Directory.CreateDirectory("Assets/Scenes");
         EditorSceneManager.SaveScene(scene,"Assets/Scenes/LifeCity.unity");
         AssetDatabase.SaveAssets();
         Debug.Log("LIFE CITY scene created. Press Play to generate the city.");
