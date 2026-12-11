@@ -84,7 +84,8 @@ public sealed class LifeCityBootstrap : MonoBehaviour
         Object.Destroy(avatar.GetComponent<CapsuleCollider>());
         var walker=avatar.AddComponent<WalkerController>(); avatar.SetActive(false);
         var cameraObject=Camera.main ? Camera.main.gameObject : new GameObject("Main Camera");
-        cameraObject.tag="MainCamera"; cameraObject.GetComponent<Camera>() ?? cameraObject.AddComponent<Camera>();
+        cameraObject.tag="MainCamera";
+        if (!cameraObject.GetComponent<Camera>()) cameraObject.AddComponent<Camera>();
         var follow=cameraObject.GetComponent<ThirdPersonCamera>() ?? cameraObject.AddComponent<ThirdPersonCamera>();
         follow.target=car.transform; cameraObject.transform.position=new Vector3(0,6,12);
         // Simple collectible route with persistent cash reward.
