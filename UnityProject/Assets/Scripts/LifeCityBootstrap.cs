@@ -81,6 +81,7 @@ public sealed class LifeCityBootstrap : MonoBehaviour
         var avatar=GameObject.CreatePrimitive(PrimitiveType.Capsule);
         avatar.name="Player"; avatar.transform.position=new Vector3(3,1,22);
         avatar.GetComponent<Renderer>().sharedMaterial=MakeMat(new Color(.15f,.25f,.34f));
+        Object.Destroy(avatar.GetComponent<CapsuleCollider>());
         var walker=avatar.AddComponent<WalkerController>(); avatar.SetActive(false);
         var cameraObject=Camera.main ? Camera.main.gameObject : new GameObject("Main Camera");
         cameraObject.tag="MainCamera"; cameraObject.GetComponent<Camera>() ?? cameraObject.AddComponent<Camera>();
