@@ -1,12 +1,14 @@
 # LIFE CITY 3D assets
 
-The visual upgrade loads two external GLB assets at runtime through Three.js GLTFLoader.
+The game loads external GLB assets at runtime with Three.js GLTFLoader. The model catalog and asset records are maintained in the public GitHub repository [mintdotgg/free-3d-models](https://github.com/mintdotgg/free-3d-models); the binary GLB files are served from Mint's CDN.
 
 | Asset | Use | License | Source |
 |---|---|---|---|
-| Blue City Car | Player car and ambient traffic | CC0 1.0 | https://mint.gg/free-3d-models/blue-city-car |
-| Realistic City Building | Selected downtown building facades | CC0 1.0 | https://mint.gg/free-3d-models/realistic-city-building |
+| 1990s Pop-Up Headlight Car | Player car and traffic | CC0 1.0 | https://mint.gg/free-3d-models/1990s-pop-up-headlight-car |
+| 1990s Tuner Coupe | Traffic fleet | CC0 1.0 | https://mint.gg/free-3d-models/1990s-tuner-coupe |
+| 1970s Japanese Coupe | Traffic fleet | CC0 1.0 | https://mint.gg/free-3d-models/1970s-japanese-coupe |
+| Anime Style Japanese House | Japanese neighbourhood buildings | CC0 1.0 | https://mint.gg/free-3d-models/anime-style-japanese-house |
+| Cherry Blossom Tree | Sakura street decoration | CC0 1.0 | https://mint.gg/free-3d-models/cherry-blossom-tree |
+| Outdoor Vending Machine | Japanese street decoration | CC0 1.0 | https://mint.gg/free-3d-models/outdoor-vending-machine |
 
-Both GLB files include their textures. The game keeps its procedural meshes as a fallback if a remote asset cannot be loaded.
-
-The GLB assets are hosted by Mint's CDN and are fetched by the browser on first load. This keeps the repository lightweight, but the game needs an internet connection to display these detailed models. Browser scale, orientation, and performance still need hands-on gameplay verification.
+All listed models are identified as CC0 1.0 in the source catalog. The procedural world remains as a fallback if remote assets fail to load. Models are fetched by the browser at runtime, so the game needs an internet connection to display them. The repository stays lightweight; the external model hosts and browser loading performance still require live gameplay verification.
